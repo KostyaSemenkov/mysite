@@ -1,0 +1,271 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T15:59:00Z",
+  "title": "Design System: Лемурка · lemurqa.ru",
+  "extensions": {
+    "colorMeta": {
+      "nixie-orange": {
+        "role": "primary",
+        "displayName": "Никси-оранжевый",
+        "canonical": "#ff9e4a",
+        "tonalRamp": ["#1c1206", "#7a350a", "#8a3c0a", "#b34d0a", "#ff9e4a", "#ffb163", "#ffb877", "#ffc690"]
+      },
+      "nixie-orange-hot": {
+        "role": "primary",
+        "displayName": "Разогретый никси",
+        "canonical": "#ffb163",
+        "tonalRamp": ["#110400", "#301000", "#572000", "#7c3800", "#a55e00", "#ca8742", "#e5b284", "#ffe5c7"]
+      },
+      "nixie-orange-readable": {
+        "role": "primary",
+        "displayName": "Читаемый никси",
+        "canonical": "#ffb877",
+        "tonalRamp": ["#110400", "#2e1200", "#542300", "#783b00", "#a06018", "#c68950", "#e1b48c", "#ffe5cc"]
+      },
+      "nixie-orange-bright": {
+        "role": "primary",
+        "displayName": "Яркий никси",
+        "canonical": "#ffc690",
+        "tonalRamp": ["#0f0500", "#2b1400", "#4e2800", "#704000", "#986530", "#bd8d5f", "#dab694", "#fee7d1"]
+      },
+      "nixie-orange-dim": {
+        "role": "primary",
+        "displayName": "Тлеющий никси",
+        "canonical": "rgba(255, 158, 74, 0.12)",
+        "tonalRamp": ["#1c1206", "#7a350a", "#8a3c0a", "#b34d0a", "#ff9e4a", "#ffb163", "#ffb877", "#ffc690"]
+      },
+      "nixie-ink": {
+        "role": "primary",
+        "displayName": "Чернила на лампе",
+        "canonical": "#1c1206",
+        "tonalRamp": ["#090705", "#1f1913", "#3b3126", "#574b3d", "#7c6f60", "#a29688", "#c5bcb1", "#f0eae3"]
+      },
+      "chassis": {
+        "role": "neutral",
+        "displayName": "Шасси",
+        "canonical": "#111317",
+        "tonalRamp": ["#111317", "#14161b", "#17181d", "#1d1f25", "#2a2d35", "#3a3e48", "#8f939c", "#f2f2ef"]
+      },
+      "steel-panel": {
+        "role": "neutral",
+        "displayName": "Стальная панель",
+        "canonical": "#17181d",
+        "tonalRamp": ["#070708", "#1a1a1d", "#323337", "#4b4d53", "#707178", "#97989e", "#bcbdc2", "#eaebee"]
+      },
+      "steel-panel-raised": {
+        "role": "neutral",
+        "displayName": "Приподнятая панель",
+        "canonical": "#1d1f25",
+        "tonalRamp": ["#070709", "#191a1e", "#313338", "#4a4d54", "#6f7179", "#96989f", "#bcbdc3", "#eaebee"]
+      },
+      "steel-border": {
+        "role": "neutral",
+        "displayName": "Стальная граница",
+        "canonical": "#2a2d35",
+        "tonalRamp": ["#070709", "#191a1f", "#30333a", "#4a4d56", "#6e717b", "#9598a1", "#bbbec4", "#e9ebef"]
+      },
+      "steel-border-strong": {
+        "role": "neutral",
+        "displayName": "Сильная граница",
+        "canonical": "#3a3e48",
+        "tonalRamp": ["#060709", "#191a1f", "#2f333b", "#494d57", "#6d717d", "#9498a3", "#babec6", "#e9ebf0"]
+      },
+      "text-warm": {
+        "role": "neutral",
+        "displayName": "Тёплый текст",
+        "canonical": "#d9d9d4",
+        "tonalRamp": ["#070707", "#1b1b19", "#333330", "#4d4d49", "#72726d", "#989894", "#bebebb", "#ebebe9"]
+      },
+      "text-muted": {
+        "role": "neutral",
+        "displayName": "Приглушённый",
+        "canonical": "#8f939c",
+        "tonalRamp": ["#070709", "#191b1e", "#303339", "#494d55", "#6e727a", "#9598a0", "#bbbec4", "#e9ebef"]
+      },
+      "text-title": {
+        "role": "neutral",
+        "displayName": "Заголовок",
+        "canonical": "#f2f2ef",
+        "tonalRamp": ["#070707", "#1b1b19", "#333331", "#4d4d4b", "#72726f", "#989896", "#bebebc", "#ebebea"]
+      },
+      "ok-green": {
+        "role": "semantic",
+        "displayName": "ОК",
+        "canonical": "#7fd6a0",
+        "tonalRamp": ["#000b03", "#00230d", "#00401b", "#005e30", "#2a8554", "#5fab7d", "#97cda9", "#d4f5de"]
+      },
+      "err-red": {
+        "role": "semantic",
+        "displayName": "Ошибка",
+        "canonical": "#ff9f8a",
+        "tonalRamp": ["#130301", "#330b05", "#5c180b", "#812e1d", "#ac5442", "#d27f6d", "#ebac9e", "#ffe0d7"]
+      },
+      "warn-amber": {
+        "role": "semantic",
+        "displayName": "Предупреждение",
+        "canonical": "#f3c969",
+        "tonalRamp": ["#0e0600", "#281700", "#4a2c00", "#6b4500", "#926b00", "#b7933d", "#d5bb81", "#faeac6"]
+      },
+      "cfp-rose": {
+        "role": "semantic",
+        "displayName": "CFP",
+        "canonical": "#ff9fb8",
+        "tonalRamp": ["#120306", "#310a18", "#59162e", "#7e2b47", "#a8516b", "#ce7c92", "#e9aab9", "#ffdfe8"]
+      },
+      "input-bed": {
+        "role": "neutral",
+        "displayName": "Ложе поля ввода",
+        "canonical": "#14161b",
+        "tonalRamp": ["#070708", "#191b1d", "#313338", "#4b4d53", "#6f7178", "#96989e", "#bcbec2", "#eaebee"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "h1 — имя автора на стенде (3rem на sm+, 1.875rem на мобиле)." },
+      "headline": { "displayName": "Headline", "purpose": "h2 секций (1.5rem)." },
+      "title": { "displayName": "Title", "purpose": "h3 карточек (1.125rem)." },
+      "label": { "displayName": "Label / Гравировка", "purpose": "Шильдики: .plaque, .nav-link, .rig-date, подписи трубок (капс, разрядка 0.12em)." },
+      "body": { "displayName": "Body", "purpose": "Основной текст, карточки, формы; длинные тексты — .prose-warm (72ch / 1.7)." },
+      "mono": { "displayName": "Mono / Показания", "purpose": "JetBrains Mono 700, табличные цифры: счётчики, даты, время." }
+    },
+    "shadows": [
+      { "name": "ambient-card", "value": "0 8px 24px rgba(0, 0, 0, 0.45)", "purpose": "Только плавающие элементы: cookie-баннер, кнопка «наверх» (светлая тема: 0 8px 24px rgba(20,22,28,0.18))." },
+      { "name": "inset-glass", "value": "inset 0 2px 8px rgba(0, 0, 0, 0.35)", "purpose": "Внутренняя глубина стеклянной трубки." },
+      { "name": "digit-glow-dark", "value": "0 0 14px rgba(255, 158, 74, 0.55), 0 0 3px rgba(255, 158, 74, 0.55)", "purpose": "Свечение цифр никси-трубки в тёмной теме." },
+      { "name": "digit-glow-light", "value": "0 0 10px rgba(179, 77, 10, 0.30)", "purpose": "Свечение цифр в «дневной лаборатории» — лампа накаливается слабее." },
+      { "name": "lamp-halo", "value": "0 0 8px 0 currentColor", "purpose": "Ореол статус-лампы (--ok, в ожидании --warn)." }
+    ],
+    "motion": [
+      { "name": "transition-fast", "value": "0.15s", "purpose": "Смена цвета и границ: nav-link, btn-warm, theme-toggle, scroll-top." },
+      { "name": "transition-card", "value": "0.2s", "purpose": "Граница карточки и подъём translateY(-2px) при hover." },
+      { "name": "reveal", "value": "opacity 0.5s, transform 0.5s", "purpose": "Появление секций при скролле (translateY 14px → none)." },
+      { "name": "counter", "value": "1100ms cubic ease-out", "purpose": "Набор цифры счётчика (1-(1-p)^3); во время набора — класс .rolling." },
+      { "name": "shimmer", "value": "1.4s linear infinite", "purpose": "Скелетоны загрузки; при prefers-reduced-motion отключается." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" },
+      { "name": "wide", "value": "1600px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Warm Button",
+      "kind": "button",
+      "refersTo": "button-warm",
+      "description": "Кнопка-лампа — единственный тёплый свет нажимного элемента; главное действие на странице.",
+      "html": "<button class=\"ds-btn-warm\">Зарегистрироваться</button>",
+      "css": ".ds-btn-warm{display:inline-block;padding:.55rem 1.1rem;border:0;border-radius:8px;background:var(--accent,#ff9e4a);color:var(--accent-text,#1c1206);font-family:'Oswald',Manrope,sans-serif;font-weight:600;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;text-align:center;cursor:pointer;transition:background .15s,box-shadow .15s,transform .15s}.ds-btn-warm:hover{background:var(--accent-hov,#ffb163);box-shadow:0 0 0 3px var(--accent-dim,rgba(255,158,74,.12))}.ds-btn-warm:focus-visible{outline:2px solid var(--accent-lighter,#ffc690);outline-offset:3px}.ds-btn-warm:active{transform:translateY(1px)}.ds-btn-warm:disabled{opacity:.55;cursor:default}"
+    },
+    {
+      "name": "Warm Button Ghost",
+      "kind": "button",
+      "refersTo": "button-warm-ghost",
+      "description": "Вторичная кнопка-табличка: прозрачная сталь с границей, загорается никси-подложкой.",
+      "html": "<button class=\"ds-btn-warm-ghost\">Мои проекты</button>",
+      "css": ".ds-btn-warm-ghost{display:inline-block;padding:.55rem 1.1rem;border:1px solid var(--border2,#3a3e48);border-radius:8px;background:transparent;color:var(--text,#d9d9d4);font-family:'Oswald',Manrope,sans-serif;font-weight:600;font-size:.92rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;text-align:center;cursor:pointer;transition:background .15s,border-color .15s}.ds-btn-warm-ghost:hover{border-color:var(--accent,#ff9e4a);background:var(--accent-dim,rgba(255,158,74,.12))}.ds-btn-warm-ghost:focus-visible{outline:2px solid var(--accent-lighter,#ffc690);outline-offset:3px}.ds-btn-warm-ghost:disabled{opacity:.55;cursor:default}"
+    },
+    {
+      "name": "Warm Button Small",
+      "kind": "button",
+      "refersTo": "button-warm-sm",
+      "description": "Компактная лампа в строках афиши и баннерах.",
+      "html": "<button class=\"ds-btn-warm-sm\">Хорошо</button>",
+      "css": ".ds-btn-warm-sm{display:inline-block;padding:.3rem .8rem;border:0;border-radius:8px;background:var(--accent,#ff9e4a);color:var(--accent-text,#1c1206);font-family:'Oswald',Manrope,sans-serif;font-weight:600;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;line-height:1.3;cursor:pointer;transition:background .15s,box-shadow .15s}.ds-btn-warm-sm:hover{background:var(--accent-hov,#ffb163);box-shadow:0 0 0 3px var(--accent-dim,rgba(255,158,74,.12))}.ds-btn-warm-sm:focus-visible{outline:2px solid var(--accent-lighter,#ffc690);outline-offset:3px}"
+    },
+    {
+      "name": "Card",
+      "kind": "card",
+      "refersTo": "card-warm",
+      "description": "Стальная панель: одна граница, без тени; hover — оранжевая граница и подъём.",
+      "html": "<article class=\"ds-card-warm\"><a href=\"#\"><h3>Заголовок</h3><p>Описание.</p></a></article>",
+      "css": ".ds-card-warm{display:block;background:var(--panel,#17181d);border:1px solid var(--border,#2a2d35);border-radius:12px;padding:1.25rem;color:inherit;text-decoration:none;transition:border-color .2s,transform .2s}.ds-card-warm:hover{border-color:var(--accent,#ff9e4a);transform:translateY(-2px)}.ds-card-warm h3{font-family:'Oswald',Manrope,sans-serif;font-weight:500;font-size:1.125rem;color:var(--title,#f2f2ef);margin:0 0 .5rem}.ds-card-warm p{margin:0;font-size:.875rem;color:var(--muted,#8f939c)}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Поле на ложе тёмной стали; ошибка подсвечивается границей --err.",
+      "html": "<input class=\"ds-input\" type=\"email\" placeholder=\"Email для подписки\">",
+      "css": ".ds-input{width:100%;background:var(--input-bg,#14161b);color:var(--title,#f2f2ef);border:1px solid var(--border2,#3a3e48);border-radius:8px;padding:.625rem 1rem;font:inherit}.ds-input::placeholder{color:var(--muted,#8f939c)}.ds-input:focus{border-color:var(--accent,#ff9e4a)}.ds-input:focus-visible{outline:2px solid var(--accent-light,#ffb877);outline-offset:1px}.ds-input:user-invalid{border-color:var(--err,#ff9f8a)}"
+    },
+    {
+      "name": "Nav Link",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "Гравированная рубрика меню; активный пункт светится читаемым никси.",
+      "html": "<a class=\"ds-nav-link\" href=\"#\">Блог</a>",
+      "css": ".ds-nav-link{font-family:'Oswald',Manrope,sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.12em;font-size:.74rem;color:var(--muted,#8f939c);text-decoration:none;transition:color .15s}.ds-nav-link:hover{color:var(--title,#f2f2ef)}.ds-nav-link:focus-visible{outline:2px solid var(--accent-light,#ffb877);outline-offset:2px}.ds-nav-link[aria-current=\"page\"]{color:var(--accent-light,#ffb877)}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Фильтр-пилюля; выбранное состояние читается цветом, подложкой и внутренним кольцом.",
+      "html": "<a class=\"ds-chip\" href=\"#\" aria-pressed=\"true\">Автотесты</a>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .85rem;border:1px solid var(--border2,#3a3e48);border-radius:999px;color:var(--muted,#8f939c);font-size:.85rem;font-weight:600;text-decoration:none;transition:border-color .15s,color .15s}.ds-chip:hover{border-color:var(--accent,#ff9e4a);color:var(--text,#d9d9d4)}.ds-chip[aria-pressed=\"true\"],.ds-chip[aria-current=\"true\"]{border-color:var(--accent,#ff9e4a);background:var(--accent-dim,rgba(255,158,74,.12));color:var(--accent-light,#ffb877);box-shadow:inset 0 0 0 1px var(--accent,#ff9e4a)}"
+    },
+    {
+      "name": "Nixie Tube",
+      "kind": "custom",
+      "refersTo": "tube",
+      "description": "Сигнатурный компонент: стеклянная трубка с тёплой табличной цифрой и бликом.",
+      "html": "<div class=\"ds-tube\"><span class=\"ds-tube-digit\">128</span><span class=\"ds-tube-label\">СТАТЬИ</span></div>",
+      "css": ".ds-tube{position:relative;flex:1 1 9.5rem;display:flex;flex-direction:column;gap:.45rem;padding:.9rem 1.1rem .8rem;border:1px solid var(--border2,#3a3e48);border-radius:10px 10px 14px 14px;background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(0,0,0,.22)),var(--panel,#17181d);box-shadow:inset 0 2px 8px rgba(0,0,0,.35);overflow:hidden}.ds-tube::before{content:'';position:absolute;left:8%;right:12%;top:7%;height:26%;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,.10),transparent);pointer-events:none}.ds-tube-digit{font-family:'JetBrains Mono',Consolas,monospace;font-weight:700;font-size:2.35rem;line-height:1;color:var(--accent,#ff9e4a);font-variant-numeric:tabular-nums;text-shadow:0 0 14px var(--digit-glow,rgba(255,158,74,.55)),0 0 3px var(--digit-glow,rgba(255,158,74,.55));min-width:4ch}.ds-tube-label{font-size:.78rem;color:var(--muted,#8f939c)}"
+    },
+    {
+      "name": "Status Lamp",
+      "kind": "custom",
+      "refersTo": "status-lamp",
+      "description": "Табличка живого стенда: зелёная лампа с ореолом, в ожидании — янтарная.",
+      "html": "<span class=\"ds-status-lamp\">Идут испытания</span>",
+      "css": ".ds-status-lamp{display:inline-flex;align-items:center;gap:.6rem;font-size:.8rem;color:var(--text,#d9d9d4)}.ds-status-lamp::before{content:'';width:.7rem;height:.7rem;border-radius:50%;background:var(--ok,#7fd6a0);box-shadow:0 0 8px 0 var(--ok,#7fd6a0);flex-shrink:0}.ds-status-lamp-idle::before{background:var(--warn,#f3c969);box-shadow:0 0 8px 0 var(--warn,#f3c969)}"
+    },
+    {
+      "name": "Test Rig",
+      "kind": "custom",
+      "refersTo": "test-rig",
+      "description": "Сам стенд: приборная сетка 44px на стальной панели с шильдиком-шапкой.",
+      "html": "<section class=\"ds-test-rig\"><div class=\"ds-rig-plate\">Лемурка · испытательный стенд</div></section>",
+      "css": ".ds-test-rig{position:relative;border:1px solid var(--border2,#3a3e48);border-radius:16px;background:linear-gradient(var(--border,#2a2d35) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,var(--border,#2a2d35) 1px,transparent 1px) 0 0/44px 44px,var(--panel,#17181d);padding:1.6rem}.ds-rig-plate{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--border2,#3a3e48);padding-bottom:.7rem;margin-bottom:1.4rem;font-family:'Oswald',Manrope,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-light,#ffb877)}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Стенд испытаний",
+    "overview": "Сайт — приборная стойка инженера: чернёное стальное шасси как земля, гравированные шильдики как подписи, стеклянные никси-трубки с тёплым оранжевым свечением цифр как единственный источник света. Доказательства живут на приборах, а не в обещаниях: реальные счётчики сообщества и «Программа испытаний» с рабочими кнопками регистрации видны на первом экране, а табличка «Идут испытания» подтверждает, что стенд живой.\n\nГолос обзора — «тёплый ночной»: тёплый, собранный, без корпоративного и маркетингового тона. Тёмная тема — основная («вечерний стенд»), светлая — вторичная «дневная лаборатория» (светлая сталь, лампа накаливается слабее). Подтверждённые визуальные анти-референсы: корпоративные SaaS-лендинги и кислотно-неоновые сайты. Мир распознаётся без контента — по банку ламп, приборной сетке и табличкам статуса.",
+    "keyCharacteristics": [
+      "Один тёплый свет: никси-оранжевый живёт только в источниках света — цифры трубок, статус-лампы, главная кнопка.",
+      "Сталь и графит — земля: поверхности различаются тоном, а не цветом.",
+      "Гравировка вместо маркетинга: заголовки и подписи — шильдики (Oswald, капс, разрядка), никаких кикеров.",
+      "Доказательства на приборах: цифры и афиша — реальные данные, никогда не выдуманные."
+    ],
+    "rules": [
+      { "name": "Правило одной тёплой лампы", "body": "Оранжевый — свет, а не краска: он концентрируется в источниках света (цифры, лампы, главная кнопка) и никогда не заливает большие поверхности или фон.", "section": "colors" },
+      { "name": "Правило стали и графита", "body": "Поверхности различаются только тоном стальной лестницы; второй цветовой акцент (холодный или тёплый) в мире не существует.", "section": "colors" },
+      { "name": "Правило табличных цифр", "body": "Любое показание прибора — дата, время, счётчик — набирается JetBrains Mono с табличными цифрами; пропорциональные цифры в показаниях запрещены.", "section": "typography" },
+      { "name": "Правило света вместо тени", "body": "Свечение отмечает живой прибор, а не декорацию: оранжевое сияние — только у цифр трубок и статус-лампы; поднятие карточки — лёгкий подъём translateY(-2px) со сменой цвета границы, без тени.", "section": "elevation" },
+      { "name": "Правило гравировки", "body": "Капс с разрядкой 0.12em — это гравировка, только для шильдиков и подписей; основной текст набирается без разрядки и без капса.", "section": "shapes" }
+    ],
+    "dos": [
+      "Do проектировать тёмную тему первой: новые поверхности проверяются на «вечернем стенде» (--*-d), светлая — вторичная «дневная лаборатория».",
+      "Do держать никси-оранжевый только в источниках света: цифры, статус-лампа, главная кнопка.",
+      "Do подписывать приборы гравировкой: Oswald 500–600, капс, разрядка 0.12em (.plaque, .nav-link).",
+      "Do набирать показания (даты, время, счётчики) JetBrains Mono с табличными цифрами.",
+      "Do различать поверхности сталью: одна граница 1px (--border/--border2), тень — только плавающим элементам.",
+      "Do класть каждую тему-зависимую величину парой --x-l/--x-d и вычислять через light-dark().",
+      "Do брать иконки только из SVG-спрайта (static/img/icons.svg, класс .icon, stroke 2).",
+      "Do показывать на приборах только реальные данные — счётчики и афиша без выдумок.",
+      "Do сохранять доступность: видимый фокус (--accent-light/--accent-lighter), skip-link, aria, prefers-reduced-motion отключает reveal, подъёмы и сглаженный скролл."
+    ],
+    "donts": [
+      "Don't строить корпоративные SaaS-панели: градиентные hero-обложки, «стеклянные» лендинг-блоки и маркетинговые кикеры над заголовками — стекло в мире живёт только в трубках и полупрозрачной шапке, роль надписей выполняют шильдики.",
+      "Don't приносить кислотно-неоновые цвета (циан, маджента, кислотный зелёный): свечение мира — тёплое, от лампы накаливания.",
+      "Don't добавлять второй акцент-цвет — холодный или тёплый; лестница стали и один оранжевый.",
+      "Don't использовать жёсткие offset-тени и тени на карточках — глубина мира в границах, тоне и свете.",
+      "Don't использовать глиф-иконки и эмодзи как элементы интерфейса — только SVG-спрайт.",
+      "Don't возвращать Unbounded или системные дисплейные шрифты для заголовков — шильдики и заголовки только Oswald.",
+      "Don't писать основной текст капсом или с разрядкой — гравировка зарезервирована за шильдиками.",
+      "Don't выдумывать цифры на приборах ради вида — стенд показывает только подтверждённые данные."
+    ]
+  }
+}

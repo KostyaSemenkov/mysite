@@ -7,12 +7,12 @@ import re as _re
 
 register = template.Library()
 
-# тёплые градиенты обложек-заглушек (по хэшу заголовка)
+# градиенты обложек-заглушек в мире никси: сталь → тлеющий накал (по хэшу заголовка)
 _COVER_GRADIENTS = [
-    'linear-gradient(135deg, #7a4a2b 0%, #b9853c 100%)',
-    'linear-gradient(135deg, #5a5a2f 0%, #96713f 100%)',
-    'linear-gradient(135deg, #5d3a52 0%, #a3742f 100%)',
-    'linear-gradient(135deg, #33200a 0%, #7a581f 100%)',
+    'linear-gradient(135deg, #1d1f25 0%, #b34d0a 100%)',
+    'linear-gradient(135deg, #111317 0%, #7a3a10 100%)',
+    'linear-gradient(135deg, #23262d 0%, #c96a1e 100%)',
+    'linear-gradient(135deg, #14161b 0%, #5c3a1a 100%)',
 ]
 
 
@@ -94,6 +94,21 @@ def score_color(score):
     return 'text-warn'
 
 
+@register.filter
+def ruplural(value, forms):
+    """Русское склонение: forms = 'одна,две,много' — форма по числу."""
+    forms = str(forms).split(',')
+    if len(forms) < 3:
+        return forms[-1]
+    n = abs(int(value or 0)) % 100
+    n10 = n % 10
+    if n10 == 1 and n != 11:
+        return forms[0]
+    if 2 <= n10 <= 4 and not 12 <= n <= 14:
+        return forms[1]
+    return forms[2]
+
+
 # youtube-nocookie: режим расширенной конфиденциальности (без трекинга до клика)
 _EMBED_YT = 'https://www.youtube-nocookie.com/embed/'
 
@@ -113,8 +128,16 @@ def video_embed(url):
 
 @register.filter
 def stars(rating):
+    """Оценка 1–5: авторские SVG-звёзды (не глифы) + скрытая подпись для скринридера."""
     n = max(0, min(5, int(rating or 0)))
-    return '★' * n + '☆' * (5 - n)
+    star = ('<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" '
+            'style="width:0.9em;height:0.9em;vertical-align:-0.12em;fill:currentColor">'
+            '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-2.9-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>')
+    empty = ('<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" '
+             'style="width:0.9em;height:0.9em;vertical-align:-0.12em">'
+             '<path d="M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1-5.4-2.9-5.4 2.9 1.1-6.1L3.2 9.4l6.1-.8z"/></svg>')
+    return format_html('{}{}<span class="visually-hidden">{} из 5</span>',
+                       mark_safe(star * n), mark_safe(empty * (5 - n)), n)
 
 
 @register.simple_tag

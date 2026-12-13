@@ -51,7 +51,7 @@
   <div class="p-6">
     <div class="flex flex-wrap items-center gap-2 text-xs">
       {% if hero.company %}<span class="rounded-full bg-indigo-950 px-2.5 py-0.5 text-indigo-300">{{ hero.get_company_display }}</span>{% endif %}
-      <time datetime="{{ hero.published_at|date:'c' }}" class="text-slate-500">{{ hero.published_at|date:'d.m.Y' }}</time>
+      <time datetime="{{ hero.published_at|date:'c' }}" class="mono text-slate-500">{{ hero.published_at|date:'d.m.Y' }}</time>
     </div>
     <h2 class="font-display mt-2 text-2xl font-bold text-white">
       <a href="{{ hero.get_absolute_url }}" class="hover:text-indigo-300">{{ hero.title }}</a>
@@ -70,13 +70,13 @@
     <img src="{{ pub.image_url }}" alt="{{ pub.title }}" width="288" height="144" loading="lazy" decoding="async" class="h-36 w-full object-cover">
     {% else %}
     <div class="cover-fallback" style="background: {{ pub.title|cover_gradient }}">
-      {% if pub.company == 'kimi' %}🌙{% elif pub.company == 'zai' %}⚡{% elif pub.company == 'qwen' %}🤖{% elif pub.company == 'deepseek' %}🐋{% else %}📰{% endif %}
+      {{ pub.get_company_display|slice:':1'|upper }}
     </div>
     {% endif %}
     <div class="p-5">
       <div class="flex items-center gap-2 text-xs">
         {% if pub.company %}<span class="rounded-full bg-indigo-950 px-2 py-0.5 text-indigo-300">{{ pub.get_company_display }}</span>{% endif %}
-        <time datetime="{{ pub.published_at|date:'c' }}" class="text-slate-500">{{ pub.published_at|date:'d.m.Y' }}</time>
+        <time datetime="{{ pub.published_at|date:'c' }}" class="mono text-slate-500">{{ pub.published_at|date:'d.m.Y' }}</time>
       </div>
       <h3 class="mt-2 font-semibold text-white">{{ pub.title|truncatechars:80 }}</h3>
       {% if pub.summary %}<p class="mt-2 text-sm text-slate-400">{{ pub.summary|truncatechars:120 }}</p>{% endif %}

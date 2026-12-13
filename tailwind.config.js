@@ -18,7 +18,7 @@ module.exports = {
       },
       fontFamily: {
         sans: ['Manrope', 'Segoe UI', 'system-ui', 'sans-serif'],
-        display: ['Unbounded', 'Manrope', 'sans-serif'],
+        display: ['Oswald', 'Manrope', 'sans-serif'],
       },
     },
   },

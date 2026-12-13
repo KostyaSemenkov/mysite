@@ -9,7 +9,7 @@ from django.urls import reverse
 
 from contacts.models import Subscriber
 from forum.models import Topic
-from pages.templatetags.site_extras import highlight
+from pages.templatetags.site_extras import highlight, ruplural
 
 
 class HighlightTests(SimpleTestCase):
@@ -22,6 +22,28 @@ class HighlightTests(SimpleTestCase):
 
     def test_without_query_returns_plain_text(self):
         self.assertEqual(highlight('<b>жирный</b>', ''), '<b>жирный</b>')
+
+
+class RupluralTests(SimpleTestCase):
+    """Русское склонение для подписей никси-счётчиков (скринридер)."""
+
+    FORMS = 'статья,статьи,статей'
+
+    def test_one(self):
+        self.assertEqual(ruplural(1, self.FORMS), 'статья')
+        self.assertEqual(ruplural(21, self.FORMS), 'статья')
+        self.assertEqual(ruplural(101, self.FORMS), 'статья')
+
+    def test_few(self):
+        self.assertEqual(ruplural(2, self.FORMS), 'статьи')
+        self.assertEqual(ruplural(4, self.FORMS), 'статьи')
+        self.assertEqual(ruplural(23, self.FORMS), 'статьи')
+
+    def test_many(self):
+        self.assertEqual(ruplural(0, self.FORMS), 'статей')
+        self.assertEqual(ruplural(5, self.FORMS), 'статей')
+        self.assertEqual(ruplural(11, self.FORMS), 'статей')
+        self.assertEqual(ruplural(114, self.FORMS), 'статей')
 
 
 class BaseTemplateTests(TestCase):

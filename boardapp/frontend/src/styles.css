@@ -52,7 +52,7 @@ a { color: var(--accent-light); text-decoration: none; }
   border: none;
   border-radius: 8px;
   background: var(--accent);
-  color: #1a1108;
+  color: var(--accent-text);
   font-size: 22px;
   font-weight: 600;
   cursor: pointer;
@@ -91,7 +91,7 @@ a { color: var(--accent-light); text-decoration: none; }
   border: none;
   border-radius: 8px;
   background: var(--accent);
-  color: #1a1108;
+  color: var(--accent-text);
   font-size: 21px;
   font-weight: 600;
   cursor: pointer;
@@ -209,7 +209,7 @@ a { color: var(--accent-light); text-decoration: none; }
   left: 14px;
   font-size: 30px;
   font-weight: 600;
-  color: #f7e8cf;
+  color: var(--text);
   cursor: text;
   text-shadow: 0 1px 2px rgba(0,0,0,0.4);
 }
@@ -325,7 +325,7 @@ a { color: var(--accent-light); text-decoration: none; }
   width: 10px !important; height: 10px !important;
   border-radius: 2px;
   background: var(--accent) !important;
-  border: 1px solid #1a1108 !important;
+  border: 1px solid var(--accent-text) !important;
 }
 .ticket-node.selected,
 .ticket-node:focus-within { border-color: var(--accent); }
@@ -393,9 +393,9 @@ a { color: var(--accent-light); text-decoration: none; }
 .toolbar .sep { width: 1px; height: 20px; background: var(--border2); }
 .toolbar strong { color: var(--title); }
 .ws-status { display: flex; align-items: center; gap: 5px; color: var(--muted); }
-.ws-dot { width: 8px; height: 8px; border-radius: 50%; background: #6b5a3f; }
-.ws-dot.online { background: #37b679; }
-.ws-dot.reconnecting { background: #f5a623; }
+.ws-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); }
+.ws-dot.online { background: var(--ok); }
+.ws-dot.reconnecting { background: var(--warn); }
 .presence-list { display: flex; gap: 4px; }
 .presence-chip {
   padding: 2px 8px; border-radius: 999px;

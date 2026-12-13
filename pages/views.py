@@ -37,21 +37,23 @@ def home(request):
             messages.error(request, 'Проверьте адрес email — он выглядит некорректно.')
         return redirect(_safe_next(request, request.POST['next']))
 
+    from contacts.models import Subscriber
     stats = {
         'posts': Post.objects.published().count(),
         'projects': Project.objects.published().count(),
         'talks': Talk.objects.published().count(),
         'topics': Topic.objects.count(),
         'members': _member_count(),
+        'subscribers': Subscriber.objects.count(),
     }
     context = {
         'stats': stats,
         'stats_list': [
-            (stats['posts'], 'статей в блоге'),
-            (stats['talks'], 'выступлений'),
-            (stats['projects'], 'проектов'),
-            (stats['topics'], 'тем на форуме'),
-            (stats['members'], 'участников'),
+            (stats['posts'], 'статей в блоге', 'статья в блоге,статьи в блоге,статей в блоге'),
+            (stats['talks'], 'выступлений', 'выступление,выступления,выступлений'),
+            (stats['subscribers'], 'подписчиков', 'подписчик,подписчика,подписчиков'),
+            (stats['topics'], 'тем на форуме', 'тема на форуме,темы на форуме,тем на форуме'),
+            (stats['members'], 'участников', 'участник,участника,участников'),
         ],
         'latest_posts': Post.objects.published()[:3],
         'featured_projects': Project.objects.published()[:3],

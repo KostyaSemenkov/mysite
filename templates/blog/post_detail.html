@@ -20,7 +20,7 @@
 {% block content %}
 <article>
   <div class="flex items-center gap-2 text-sm text-slate-500">
-    <time datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'d.m.Y' }}</time>
+    <time class="mono" datetime="{{ post.created_at|date:'c' }}">{{ post.created_at|date:'d.m.Y' }}</time>
     <span>·</span>
     <span>{{ post.reading_minutes }} мин чтения</span>
   </div>

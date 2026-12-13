@@ -17,3 +17,8 @@ boardapp/frontend/node_modules/
 boardapp/frontend/dist/
 boardapp/backend/.env
 board-app/
+
+# impeccable: рабочие материалы (решённые карты, скриншоты, скачанные референсы)
+.impeccable/decision/
+.impeccable/reference/
+.impeccable/home-brief-body.md

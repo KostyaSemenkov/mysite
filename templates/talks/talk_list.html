@@ -28,7 +28,7 @@
           {% if talk.status == 'upcoming' %}
             <span class="rounded-full bg-indigo-950 px-2 py-0.5 text-xs text-indigo-300">Анонс</span>
           {% endif %}
-          {% if talk.spoke_at %}<time datetime="{{ talk.spoke_at|date:'c' }}" class="text-xs text-slate-500">{{ talk.spoke_at|date:'d.m.Y' }}</time>{% endif %}
+          {% if talk.spoke_at %}<time datetime="{{ talk.spoke_at|date:'c' }}" class="mono text-xs text-slate-500">{{ talk.spoke_at|date:'d.m.Y' }}</time>{% endif %}
         </div>
         <h2 class="mt-1 font-semibold text-white">{{ talk.title }}</h2>
         {% if talk.event %}<p class="mt-1 text-xs text-indigo-400">{{ talk.event }}</p>{% endif %}

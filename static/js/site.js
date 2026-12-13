@@ -57,7 +57,46 @@
     els.forEach(function (el) { io.observe(el); });
   })();
 
-  /* ── счётчики: в HTML стоит итоговое число, анимируем только при появлении ── */
+  /* ── никси-счётчики: цифра физически перещёлкивается в трубке.
+     В HTML стоит итоговое число; без JS/движения оно и остаётся.
+     Каждый разряд — колонка из слоёв 0–9, прокручивается к своей цифре,
+     справа налево с каскадом, как настоящий никси-счётчик. ── */
+  (function () {
+    var tubes = $$('.tube-digit[data-target]');
+    if (!tubes.length || reduceMotion || !('IntersectionObserver' in window)) return;
+    tubes.forEach(function (el) {
+      var target = parseInt(el.dataset.target, 10) || 0;
+      if (target <= 0) return;
+      var io = new IntersectionObserver(function (entries) {
+        if (!entries[0].isIntersecting) return;
+        io.disconnect();
+        roll(el, String(target));
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+    function roll(el, digits) {
+      el.setAttribute('data-ghost', digits);
+      el.setAttribute('aria-hidden', 'true');
+      el.textContent = '';
+      var cols = digits.split('').map(function (d, i) {
+        var col = document.createElement('span');
+        col.className = 'digit-col';
+        var inner = '';
+        for (var n = 0; n <= 9; n++) inner += '<span>' + n + '</span>';
+        col.innerHTML = inner;
+        el.appendChild(col);
+        return { col: col, digit: +d, delay: (digits.length - 1 - i) * 110 };
+      });
+      requestAnimationFrame(function () {
+        cols.forEach(function (c) {
+          c.col.style.transitionDelay = c.delay + 'ms';
+          c.col.style.transform = 'translateY(-' + c.digit + 'em)';
+        });
+      });
+    }
+  })();
+
+  /* ── обычные счётчики: tween до итогового числа при появлении ── */
   (function () {
     var counters = $$('.counter[data-target]');
     if (!counters.length || reduceMotion || !('IntersectionObserver' in window)) return;

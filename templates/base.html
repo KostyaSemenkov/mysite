@@ -7,7 +7,7 @@
   <title>{% block title %}{{ profile.name|default:'Личный сайт' }}{% endblock %}</title>
   <meta name="description" content="{% block meta_description %}{{ profile.tagline|default:'' }}{% endblock %}">
 
-  {# ── SEO: Open Graph / Twitter ── #}
+  {% comment %}── SEO: Open Graph / Twitter ──{% endcomment %}
   <meta property="og:site_name" content="{{ profile.name|default:'Лемурзильня' }}">
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:title" content="{% block og_title %}{{ profile.name|default:'Личный сайт' }}{% endblock %}">
@@ -69,9 +69,9 @@
     })();
   </script>
 
-  {# ── фирменные шрифты (self-host, сабсеты; файлы вариативные) ── #}
+  {% comment %}── шрифты (self-host, сабсеты) ──{% endcomment %}
   <link rel="preload" href="{% static 'fonts/manrope-cyrillic.woff2' %}" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="{% static 'fonts/unbounded-cyrillic.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'fonts/oswald-cyrillic.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
   <link rel="stylesheet" href="{% static 'css/tw.css' %}">
   <meta name="csrf-token" content="{{ csrf_token }}">
@@ -107,41 +107,40 @@
   <script defer src="{{ UMAMI_SRC }}" data-website-id="{{ UMAMI_WEBSITE_ID }}" nonce="{{ csp_nonce }}"></script>
   {% endif %}
 </head>
-<body class="text-slate-300 antialiased">
+<body class="antialiased">
 
 <a class="skip-link" href="#content">Перейти к содержимому</a>
 
-{# ── Шапка: sticky-стекло + бургер + тема ── #}
-<header class="sticky top-0 z-40 border-b border-slate-800 backdrop-blur-md"
-        style="background: var(--header-glass)">
-    {% comment %}В шапке видны все разделы при любой ширине экрана — ни одна ссылка не скрывается.
-       Телефон (уже 1024): название и кнопка-бургер, разделы — в раскрывающемся меню.
-       Планшет и ноутбук (1024–1599): название и кнопки в первой строке, все разделы — второй.
-       Широкий экран (от 1600): всё в одной строке.{% endcomment %}
+{% comment %}── Шапка: панель стенда + бургер + тема ──
+   В шапке видны все разделы при любой ширине экрана — ни одна ссылка не скрывается.
+   Телефон (до 1024): название и кнопка-бургер, разделы — в раскрывающемся меню.
+   Планшет и ноутбук (1024–1599): название и кнопки в первой строке, разделы — второй.
+   Широкий экран (от 1600): всё в одной строке.{% endcomment %}
+<header class="sticky top-0 z-40 border-b backdrop-blur-md" style="border-color: var(--border); background: var(--header-glass)">
     <div class="mx-auto max-w-[1600px] px-4 sm:px-6 py-2 min-[1600px]:py-3 flex flex-wrap items-center justify-between gap-x-4 min-[1600px]:gap-x-6 gap-y-1">
-      <a href="{% url 'home' %}" class="min-w-0 flex-1 lg:flex-none order-1">
-        <span class="block font-display text-base sm:text-lg font-bold text-white leading-tight truncate">{{ profile.name|default:'Мой сайт' }}</span>
-        {% if profile.tagline %}<span class="hidden sm:block text-xs text-slate-500 lg:hidden min-[1600px]:block">{{ profile.tagline }}</span>{% endif %}
+      <a href="{% url 'home' %}" class="min-w-0 flex-1 lg:flex-none order-1" style="color: var(--title)">
+        <span class="block font-display text-base sm:text-lg font-semibold leading-tight truncate">{{ profile.name|default:'Мой сайт' }}</span>
+        {% if profile.tagline %}<span class="hidden sm:block plaque text-xs lg:hidden min-[1600px]:block">{{ profile.tagline }}</span>{% endif %}
       </a>
 
-      {# разделы: второй строкой на планшетах и ноутбуках, в общей строке — на широких экранах #}
-      <nav class="hidden lg:flex order-3 min-[1600px]:order-2 items-center gap-x-3 gap-y-1 flex-wrap basis-full min-[1600px]:basis-auto text-sm" aria-label="Основное меню">
+      {% comment %}разделы: второй строкой на планшетах и ноутбуках, в общей строке — на широких экранах{% endcomment %}
+      <nav class="hidden lg:flex order-3 min-[1600px]:order-2 items-center gap-x-4 gap-y-1 flex-wrap basis-full min-[1600px]:basis-auto" aria-label="Основное меню">
         {% include 'includes/nav_links.html' %}
       </nav>
 
       <div class="hidden lg:flex order-2 min-[1600px]:order-3 items-center gap-3 text-sm flex-none whitespace-nowrap">
-        <a href="{% url 'search' %}" class="hover:text-white{% if nav_section == 'search' %} text-white font-semibold{% endif %}"{% if nav_section == 'search' %} aria-current="page"{% endif %}>
+        <a href="{% url 'search' %}" class="t-muted hov-title{% if nav_section == 'search' %} t-accent{% endif %}"{% if nav_section == 'search' %} aria-current="page"{% endif %}>
           <svg class="icon" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#search"/></svg>
           <span class="visually-hidden">Поиск по сайту</span>
         </a>
         {% if user.is_authenticated %}
-          <a href="{% url 'profile' %}" class="text-slate-400 hover:text-white" title="Мой профиль">{{ user.username }}</a>
+          <a href="{% url 'profile' %}" class="t-muted hov-title" title="Мой профиль">{{ user.username }}</a>
           <form action="{% url 'logout' %}" method="post" class="inline">
             {% csrf_token %}
-            <button type="submit" class="text-slate-400 hover:text-white">выйти</button>
+            <button type="submit" class="t-muted hov-title">выйти</button>
           </form>
         {% else %}
-          <a href="{% url 'login' %}" class="text-slate-400 hover:text-white">Войти</a>
+          <a href="{% url 'login' %}" class="t-muted hov-title">Войти</a>
         {% endif %}
         <button type="button" class="theme-toggle small" data-theme-toggle>
           <svg class="icon ico-sun" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#sun"/></svg>
@@ -164,15 +163,14 @@
       </div>
     </div>
 
-    <nav id="mobile-nav" class="hidden xl:hidden border-t border-slate-800 px-6 py-4 flex flex-col gap-3 text-sm"
-         style="background: var(--header-glass)" aria-label="Мобильное меню">
+    <nav id="mobile-nav" class="hidden xl:hidden border-t px-6 py-4 flex flex-col gap-3" style="border-color: var(--border); background: var(--header-glass)" aria-label="Мобильное меню">
       {% include 'includes/nav_links.html' with mobile=1 %}
-      <a href="{% url 'search' %}" class="hover:text-white{% if nav_section == 'search' %} text-white font-semibold{% endif %}"{% if nav_section == 'search' %} aria-current="page"{% endif %}>Поиск</a>
+      <a href="{% url 'search' %}" class="t-muted hov-title{% if nav_section == 'search' %} t-accent{% endif %}"{% if nav_section == 'search' %} aria-current="page"{% endif %}>Поиск</a>
       {% if user.is_authenticated %}
-        <a href="{% url 'profile' %}" class="text-slate-400 hover:text-white">{{ user.username }} · профиль</a>
-        <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="text-slate-400 hover:text-white">выйти</button></form>
+        <a href="{% url 'profile' %}" class="t-muted hov-title">{{ user.username }} · профиль</a>
+        <form action="{% url 'logout' %}" method="post">{% csrf_token %}<button type="submit" class="t-muted hov-title">выйти</button></form>
       {% else %}
-        <a href="{% url 'login' %}" class="text-slate-400 hover:text-white">Войти</a>
+        <a href="{% url 'login' %}" class="t-muted hov-title">Войти</a>
       {% endif %}
     </nav>
   </header>
@@ -188,45 +186,49 @@
     {% block content %}{% endblock %}
   </main>
 
-  {# ── Футер колонками ── #}
-  <footer class="border-t border-slate-800">
+  {% comment %}── Футер колонками ──{% endcomment %}
+  <footer class="border-t" style="border-color: var(--border)">
     <div class="mx-auto max-w-6xl px-4 sm:px-6 py-10 grid gap-8 sm:grid-cols-3 text-sm">
       <div>
-        <div class="font-display font-bold text-white">{{ profile.name|default:'' }}</div>
-        <p class="mt-2 text-slate-400">{{ profile.tagline|default:'' }}</p>
-        <a href="{% url 'blog-rss' %}" class="mt-3 inline-flex items-center gap-1.5 text-slate-400 hover:text-white">
+        <div class="font-display font-semibold t-title">{{ profile.name|default:'' }}</div>
+        <p class="mt-2 t-muted">{{ profile.tagline|default:'' }}</p>
+        <a href="{% url 'blog-rss' %}" class="mt-3 inline-flex items-center gap-1.5 t-muted hov-title">
           <svg class="icon" aria-hidden="true"><use href="{% static 'img/icons.svg' %}#rss"/></svg> RSS-лента блога
         </a>
       </div>
       <nav aria-label="Разделы сайта">
-        <h2 class="text-slate-500 uppercase tracking-wide text-xs mb-3">Разделы</h2>
-        <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-slate-400">
-          <a href="{% url 'blog:post_list' %}" class="hover:text-white">Блог</a>
-          <a href="{% url 'projects:project_list' %}" class="hover:text-white">Проекты</a>
-          <a href="{% url 'talks:talk_list' %}" class="hover:text-white">Выступления</a>
-          <a href="/ai/" class="hover:text-white">ИИ-новости</a>
-          <a href="/boardapp/sso/" class="hover:text-white">Доски</a>
-          <a href="{% url 'forum:topic_list' %}" class="hover:text-white">Форум</a>
-          <a href="{% url 'useful' %}" class="hover:text-white">Полезности</a>
-          <a href="{% url 'quiz' %}" class="hover:text-white">Тренажёр</a>
-          <a href="{% url 'path' %}" class="hover:text-white">Путь</a>
-          <a href="{% url 'services' %}" class="hover:text-white">Услуги</a>
-          <a href="{% url 'waiting_list' %}" class="hover:text-white">Скоро: курс</a>
+        <h2 class="plaque text-xs mb-3">Разделы</h2>
+        <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 t-muted">
+          <a href="{% url 'blog:post_list' %}" class="hov-title">Блог</a>
+          <a href="{% url 'projects:project_list' %}" class="hov-title">Проекты</a>
+          <a href="{% url 'talks:talk_list' %}" class="hov-title">Выступления</a>
+          <a href="/ai/" class="hov-title">ИИ-новости</a>
+          <a href="/boardapp/sso/" class="hov-title">Доски</a>
+          <a href="{% url 'forum:topic_list' %}" class="hov-title">Форум</a>
+          <a href="{% url 'useful' %}" class="hov-title">Полезности</a>
+          <a href="{% url 'quiz' %}" class="hov-title">Тренажёр</a>
+          <a href="{% url 'path' %}" class="hov-title">Путь</a>
+          <a href="{% url 'services' %}" class="hov-title">Услуги</a>
+          <a href="{% url 'waiting_list' %}" class="hov-title">Скоро: курс</a>
         </div>
       </nav>
       <nav aria-label="Контакты и документы">
-        <h2 class="text-slate-500 uppercase tracking-wide text-xs mb-3">Контакты и документы</h2>
-        <div class="flex flex-col gap-1.5 text-slate-400">
-          {% if profile.email %}<a href="mailto:{{ profile.email }}" class="hover:text-white">{{ profile.email }}</a>{% endif %}
-          {% if profile.telegram %}<a href="{{ profile.telegram }}" class="hover:text-white">Telegram</a>{% endif %}
-          {% if profile.github %}<a href="{{ profile.github }}" class="hover:text-white">GitHub</a>{% endif %}
-          <a href="{% url 'offer' %}" class="hover:text-white">Оферта</a>
-          <a href="{% url 'privacy' %}" class="hover:text-white">Конфиденциальность</a>
+        <h2 class="plaque text-xs mb-3">Контакты и документы</h2>
+        <div class="flex flex-col gap-1.5 t-muted">
+          {% if profile.email %}<a href="mailto:{{ profile.email }}" class="hov-title">{{ profile.email }}</a>{% endif %}
+          {% if profile.telegram %}<a href="{{ profile.telegram }}" class="hov-title">Telegram</a>{% endif %}
+          {% if profile.github %}<a href="{{ profile.github }}" class="hov-title">GitHub</a>{% endif %}
+          <a href="{% url 'offer' %}" class="hov-title">Оферта</a>
+          <a href="{% url 'privacy' %}" class="hov-title">Конфиденциальность</a>
         </div>
       </nav>
     </div>
-    <div class="border-t border-slate-800 py-4 text-center text-xs text-slate-500">
-      &copy; {% now 'Y' %} {{ profile.name|default:'' }} · сделано с <span class="text-indigo-400">☕</span> и pytest
+    <div class="border-t py-4 text-center text-xs t-muted" style="border-color: var(--border)">
+      &copy; {% now 'Y' %} {{ profile.name|default:'' }} · сделано с
+      <svg class="icon" aria-hidden="true" style="width: 0.9em; height: 0.9em; vertical-align: -0.12em">
+        <path d="M2 5h10v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4Z"/><path d="M12 6h2a2 2 0 0 1 0 4h-2"/><path d="M5 2.5v1.5M8.5 2.5v1.5" stroke-linecap="round"/>
+      </svg>
+      и pytest
     </div>
   </footer>
 

@@ -3,5 +3,5 @@
 Все пункты показываются всегда: на узких экранах шапка переносит меню
 на вторую строку, а не прячет ссылки.
 {% endcomment %}{% for item in nav_items %}{% spaceless %}
-  <a href="{{ item.url }}" class="whitespace-nowrap hover:text-white{% if nav_section == item.section %} text-white font-semibold{% endif %}"{% if nav_section == item.section %} aria-current="page"{% endif %}>{{ item.label }}</a>
+  <a href="{{ item.url }}" class="nav-link whitespace-nowrap{% if mobile %} mobile{% endif %}"{% if nav_section == item.section %} aria-current="page"{% endif %}>{{ item.label }}</a>
 {% endspaceless %}{% endfor %}
