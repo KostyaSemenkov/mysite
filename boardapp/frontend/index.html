@@ -10,7 +10,9 @@
          применяется через <meta name="color-scheme"> до первой отрисовки.
          Скрипт вынесен в файл, чтобы на странице не было inline-скрипта (CSP). -->
     <meta name="color-scheme" content="light dark" />
-    <script src="/boards/theme-init.js"></script>
+    <!-- относительный путь: Vite dev с base=/boards/ не удваивает префикс,
+         а в проде /boards/theme-init.js срезается Caddy до /theme-init.js -->
+    <script src="theme-init.js"></script>
   </head>
   <body>
     <div id="root"></div>

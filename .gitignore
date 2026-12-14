@@ -15,6 +15,7 @@ shvejk-presentation/
 # boardapp артефакты сборки
 boardapp/frontend/node_modules/
 boardapp/frontend/dist/
+boardapp/frontend/public/excalidraw-assets/
 boardapp/backend/.env
 board-app/
 

@@ -10,6 +10,7 @@ export default function BoardsPage() {
   const [me, setMe] = useState<CurrentUser | null>(null)
   const [data, setData] = useState<BoardsList | null>(null)
   const [newTitle, setNewTitle] = useState('')
+  const [newKind, setNewKind] = useState<'flow' | 'sketch'>('flow')
   const [renaming, setRenaming] = useState<string | null>(null)
   const [renameTitle, setRenameTitle] = useState('')
   const [error, setError] = useState('')
@@ -34,7 +35,7 @@ export default function BoardsPage() {
   async function createBoard() {
     if (!newTitle.trim()) return
     try {
-      await api.post('/api/boards', { title: newTitle.trim() })
+      await api.post('/api/boards', { title: newTitle.trim(), kind: newKind })
       setNewTitle('')
       await load()
     } catch (err) {
@@ -89,6 +90,17 @@ export default function BoardsPage() {
           void createBoard()
         }}
       >
+        <label htmlFor="new-board-kind" className="visually-hidden">Тип новой доски</label>
+        <select
+          id="new-board-kind"
+          name="kind"
+          className="btn ghost board-tool-select"
+          value={newKind}
+          onChange={(e) => setNewKind(e.target.value as 'flow' | 'sketch')}
+        >
+          <option value="flow">Структурная</option>
+          <option value="sketch">Скетч</option>
+        </select>
         <label htmlFor="new-board-title" className="visually-hidden">Название новой доски</label>
         <input
           id="new-board-title"
@@ -133,6 +145,7 @@ export default function BoardsPage() {
               <>
                 <Link to={`/board/${b.id}`} className="title">{b.title}</Link>
                 <div className="board-card-actions">
+                  {b.kind === 'sketch' && <span className="kind-badge">скетч</span>}
                   <span className="role-badge">owner</span>
                   <button
                     type="button"
@@ -175,7 +188,10 @@ export default function BoardsPage() {
         {(data?.shared ?? []).map((b) => (
           <div key={b.id} className="board-card">
             <Link to={`/board/${b.id}`} className="title">{b.title}</Link>
-            <span className="role-badge">{b.role}</span>
+            <div className="board-card-actions">
+              {b.kind === 'sketch' && <span className="kind-badge">скетч</span>}
+              <span className="role-badge">{b.role}</span>
+            </div>
           </div>
         ))}
         {data && data.shared.length === 0 && (

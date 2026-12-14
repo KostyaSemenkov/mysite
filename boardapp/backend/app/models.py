@@ -39,8 +39,31 @@ class Board(Base):
         ForeignKey('users.id', ondelete='CASCADE'), nullable=False
     )
     title: Mapped[str] = mapped_column(String(200), nullable=False)
+    # 'flow' — структурная доска (тикеты, зоны, связи); 'sketch' — скетч Excalidraw
+    kind: Mapped[str] = mapped_column(
+        String(10), nullable=False, default='flow', server_default='flow'
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), nullable=False
+    )
+    updated_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now(), onupdate=func.now(),
+        nullable=False
+    )
+
+
+class BoardScene(Base):
+    """Сцена скетч-доски: JSON Excalidraw (elements, appState, files) и версия."""
+
+    __tablename__ = 'board_scenes'
+
+    board_id: Mapped[str] = mapped_column(
+        ForeignKey('boards.id', ondelete='CASCADE'), primary_key=True
+    )
+    scene: Mapped[str] = mapped_column(Text, nullable=False, default='{}')
+    version: Mapped[int] = mapped_column(nullable=False, default=1)
+    updated_by: Mapped[str | None] = mapped_column(
+        ForeignKey('users.id', ondelete='SET NULL'), nullable=True
     )
     updated_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now(), onupdate=func.now(),

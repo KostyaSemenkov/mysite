@@ -1,19 +1,28 @@
+import json
+
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
-from ..access import get_board_or_404, get_role, get_user_by_username, require_editor
+from ..access import get_board_or_404, get_role, get_user_by_username
 from ..board_manager import manager
 from ..database import get_session
-from ..models import Board, BoardMember, Edge, Ticket, User, Zone
+from ..models import Board, BoardMember, BoardScene, Edge, Ticket, User, Zone
 from ..schemas import (
     BoardCreate, BoardOut, BoardPatch, BoardSnapshot, BoardWithRole, BoardsList,
-    EdgeOut, MemberIn, MemberOut, TicketOut, UserOut, ZoneOut,
+    EdgeOut, MemberIn, MemberOut, SceneIn, SceneOut, TicketOut, UserOut, ZoneOut,
 )
 from ..security import get_current_user
 
 router = APIRouter(prefix='/api/boards', tags=['boards'])
+
+# потолок размера сцены скетча (JSON, байты): защита базы от гигантских холстов
+MAX_SCENE_BYTES = 2 * 1024 * 1024
+
+
+def _not_sketch() -> HTTPException:
+    return HTTPException(status.HTTP_400_BAD_REQUEST, 'Это не скетч-доска')
 
 
 @router.get('', response_model=BoardsList)
@@ -38,7 +47,7 @@ async def list_boards(user: User = Depends(get_current_user),
 async def create_board(body: BoardCreate,
                        user: User = Depends(get_current_user),
                        session: AsyncSession = Depends(get_session)):
-    board = Board(title=body.title.strip(), owner_id=user.id)
+    board = Board(title=body.title.strip(), owner_id=user.id, kind=body.kind)
     session.add(board)
     await session.commit()
     await session.refresh(board)
@@ -134,3 +143,59 @@ async def remove_member(board_id: str, user_id: str,
         await session.delete(member)
         await session.commit()
     return Response(status_code=204)
+
+
+# --- сцена скетч-доски (Excalidraw): автосохранение с версией ---
+
+@router.get('/{board_id}/scene', response_model=SceneOut)
+async def get_scene(board_id: str,
+                    user: User = Depends(get_current_user),
+                    session: AsyncSession = Depends(get_session)):
+    async with manager.lock_changes(board_id):
+        board = await get_board_or_404(session, user, board_id)
+        if board.kind != 'sketch':
+            raise _not_sketch()
+        row = await session.get(BoardScene, board.id)
+        if row is None:
+            return SceneOut()
+        return SceneOut(scene=json.loads(row.scene), version=row.version,
+                        updatedAt=row.updated_at)
+
+
+@router.put('/{board_id}/scene', response_model=SceneOut)
+async def put_scene(board_id: str, body: SceneIn,
+                    user: User = Depends(get_current_user),
+                    session: AsyncSession = Depends(get_session)):
+    async with manager.lock_changes(board_id):
+        board = await get_board_or_404(session, user, board_id)
+        if board.kind != 'sketch':
+            raise _not_sketch()
+        if await get_role(session, user, board) not in ('owner', 'editor'):
+            raise HTTPException(status.HTTP_403_FORBIDDEN, 'Недостаточно прав')
+        if not isinstance(body.scene.get('elements'), list):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY,
+                                'Сцена должна содержать список элементов')
+        try:
+            encoded = json.dumps(body.scene, ensure_ascii=False, separators=(',', ':'))
+        except (TypeError, ValueError):
+            raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, 'Некорректная сцена')
+        if len(encoded.encode('utf-8')) > MAX_SCENE_BYTES:
+            raise HTTPException(status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                                'Слишком большой размер доски (максимум 2 МБ)')
+
+        row = await session.get(BoardScene, board.id)
+        current = row.version if row is not None else 0
+        if body.baseVersion is not None and body.baseVersion != current:
+            raise HTTPException(status.HTTP_409_CONFLICT,
+                                'Доску уже изменили в другом окне — обновите страницу')
+        if row is None:
+            row = BoardScene(board_id=board.id, scene=encoded, version=1,
+                             updated_by=user.id)
+            session.add(row)
+        else:
+            row.scene = encoded
+            row.version = current + 1
+            row.updated_by = user.id
+        await session.commit()
+        await session.refresh(row)
+        return SceneOut(scene=body.scene, version=row.version, updatedAt=row.updated_at)

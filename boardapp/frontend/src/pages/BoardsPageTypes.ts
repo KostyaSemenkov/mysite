@@ -1,4 +1,14 @@
+export interface BoardItem {
+  id: string
+  title: string
+  kind?: string
+}
+
+export interface SharedBoardItem extends BoardItem {
+  role: string
+}
+
 export interface BoardsList {
-  own: { id: string; title: string }[]
-  shared: { id: string; title: string; role: string }[]
+  own: BoardItem[]
+  shared: SharedBoardItem[]
 }

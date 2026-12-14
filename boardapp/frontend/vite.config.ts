@@ -19,6 +19,10 @@ export default defineConfig({
       '/boards/api': { target: apiOrigin, changeOrigin: true,
                        rewrite: (p) => p.replace(/^\/boards/, '') },
       '/static': { target: staticOrigin },
+      // Vite c dev-базой /boards/ сам добавляет префикс к абсолютным путям из
+      // index.html: /static/... превращается в /boards/static/...; возвращаем к корню
+      '/boards/static': { target: staticOrigin,
+                          rewrite: (p) => p.replace(/^\/boards/, '') },
       '/boards/ws': { target: apiOrigin, ws: true,
                       rewrite: (p) => p.replace(/^\/boards/, '') },
     },

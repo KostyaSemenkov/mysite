@@ -518,6 +518,33 @@ a { color: var(--accent-light); text-decoration: none; }
 .board-card .title { color: var(--title); font-size: 21px; font-weight: 600; }
 .board-card-actions { display: flex; align-items: center; gap: 8px; margin-top: auto; }
 .board-card-actions .btn { padding: 4px 10px; font-size: 16px; }
+.kind-badge {
+  font-size: 15px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent-light);
+}
+
+/* Скетч-доска (Excalidraw): полоса статуса над холстом */
+.sketch-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.sketch-bar {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 14px; font-size: 15px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel);
+  min-height: 44px;
+}
+.sketch-status { color: var(--muted); margin-right: auto; }
+.sketch-status.is-error { color: var(--err); }
+.sketch-conflict {
+  display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  padding: 8px 14px; font-size: 16px;
+  background: var(--warn-bg); color: var(--warn);
+  border-bottom: 1px solid var(--warn);
+}
+.sketch-canvas { flex: 1; min-height: 0; position: relative; }
+.sketch-canvas .excalidraw { height: 100%; }
 
 /* пустые состояния */
 .empty-state {

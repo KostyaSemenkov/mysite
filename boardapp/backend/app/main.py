@@ -1,4 +1,5 @@
 import logging
+import mimetypes
 import re
 from pathlib import Path
 
@@ -9,6 +10,11 @@ from starlette.datastructures import MutableHeaders
 
 from .config import settings
 from .routers import auth, boards, ws
+
+# Шрифты Excalidraw (.woff2) раздаёт FastAPI: без явной регистрации MIME
+# на части систем уходит text/plain, и браузер с nosniff отвергает шрифт.
+mimetypes.add_type('font/woff2', '.woff2')
+mimetypes.add_type('font/woff', '.woff')
 
 app = FastAPI(title='board-app')
 

@@ -34,6 +34,7 @@ class AuthOut(BaseModel):
 
 class BoardCreate(BaseModel):
     title: str = Field(min_length=1, max_length=200)
+    kind: Literal['flow', 'sketch'] = 'flow'
 
 
 class BoardPatch(BaseModel):
@@ -43,6 +44,7 @@ class BoardPatch(BaseModel):
 class BoardOut(BaseModel):
     id: str
     title: str
+    kind: str = 'flow'
     owner_id: str
     created_at: datetime
     updated_at: datetime
@@ -50,7 +52,8 @@ class BoardOut(BaseModel):
     @classmethod
     def of(cls, board) -> 'BoardOut':
         return cls(
-            id=board.id, title=board.title, owner_id=board.owner_id,
+            id=board.id, title=board.title, kind=getattr(board, 'kind', 'flow'),
+            owner_id=board.owner_id,
             created_at=board.created_at, updated_at=board.updated_at,
         )
 
@@ -136,3 +139,16 @@ class BoardSnapshot(BaseModel):
     edges: list[EdgeOut]
     zones: list[ZoneOut]
     members: list[MemberOut]
+
+
+# --- sketch scene (Excalidraw) ---
+
+class SceneIn(BaseModel):
+    scene: dict
+    baseVersion: int | None = None
+
+
+class SceneOut(BaseModel):
+    scene: dict | None = None
+    version: int = 0
+    updatedAt: datetime | None = None
