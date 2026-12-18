@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Курсы — {{ profile.name|default:'' }}{% endblock %}
+{% block meta_description %}Онлайн-курсы по тестированию ПО: теория, задания с автопроверкой, прогресс и сертификаты.{% endblock %}
+
+{% block content %}
+<nav aria-label="Хлебные крошки">
+  <ol class="crumbs">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li aria-current="page">Курсы</li>
+  </ol>
+</nav>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="font-display text-3xl font-bold text-white">Курсы</h1>
+    <p class="mt-2 text-slate-400">Уроки и задания с автопроверкой, прогресс и сертификаты.</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    {% if user.is_authenticated %}
+      <a href="{% url 'lms_me' %}" class="btn-warm ghost">Моё обучение</a>
+    {% endif %}
+    <a href="{% url 'billing:pricing' %}" class="btn-warm ghost">Цены</a>
+  </div>
+</div>
+
+{% if items %}
+  <div class="mt-8 grid gap-5 sm:grid-cols-2">
+    {% for item in items %}
+      {% include 'courses/includes/course_card.html' with item=item %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="mt-8 rounded-xl border p-8 text-center" style="border-color: var(--border2)">
+    <p class="text-slate-400">Курсов пока нет — загляните позже.</p>
+  </div>
+{% endif %}
+{% endblock %}

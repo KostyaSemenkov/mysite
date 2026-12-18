@@ -200,6 +200,7 @@
         <h2 class="plaque text-xs mb-3">Разделы</h2>
         <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 t-muted">
           <a href="{% url 'blog:post_list' %}" class="hov-title">Блог</a>
+          <a href="{% url 'courses:course_list' %}" class="hov-title">Курсы</a>
           <a href="{% url 'projects:project_list' %}" class="hov-title">Проекты</a>
           <a href="{% url 'talks:talk_list' %}" class="hov-title">Выступления</a>
           <a href="/ai/" class="hov-title">ИИ-новости</a>
@@ -209,7 +210,7 @@
           <a href="{% url 'quiz' %}" class="hov-title">Тренажёр</a>
           <a href="{% url 'path' %}" class="hov-title">Путь</a>
           <a href="{% url 'services' %}" class="hov-title">Услуги</a>
-          <a href="{% url 'waiting_list' %}" class="hov-title">Скоро: курс</a>
+          <a href="{% url 'billing:pricing' %}" class="hov-title">Цены</a>
         </div>
       </nav>
       <nav aria-label="Контакты и документы">

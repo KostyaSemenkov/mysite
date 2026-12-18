@@ -1,0 +1,45 @@
+{% load static %}
+<article class="card-warm p-6 flex flex-col gap-3">
+  <div class="flex flex-wrap items-start justify-between gap-3">
+    <h2 class="text-xl font-semibold">
+      <a href="{{ item.course.get_absolute_url }}" class="text-white hover:text-indigo-300">{{ item.course.title }}</a>
+    </h2>
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      {% if item.course.is_free %}
+        <span class="chip">Бесплатно</span>
+      {% elif item.has_access %}
+        <span class="chip">Доступ открыт</span>
+      {% elif item.price %}
+        <span class="chip">{{ item.price }}</span>
+      {% endif %}
+      {% if item.certificate %}
+        <span class="chip">Сертификат{% if item.certificate.with_honors %} с отличием{% endif %}</span>
+      {% endif %}
+    </div>
+  </div>
+  {% if item.course.description %}
+    <p class="text-sm text-slate-400">{{ item.course.description }}</p>
+  {% endif %}
+
+  {% if item.counts.total %}
+    <div>
+      <div class="flex items-center justify-between text-xs text-slate-500 mb-1">
+        <span>Пройдено {{ item.counts.learned }} из {{ item.counts.total }} шагов</span>
+        <span class="mono">{{ item.counts.percent }}%</span>
+      </div>
+      <div class="h-2 rounded-full overflow-hidden" style="background: var(--border)">
+        <div style="width: {{ item.counts.percent }}%; background: var(--accent); height: 100%"></div>
+      </div>
+    </div>
+  {% endif %}
+
+  <div class="mt-auto flex flex-wrap gap-2">
+    {% if item.continue %}
+      <a href="{% url 'courses:lesson' item.course.slug item.continue.lesson_id %}?step={{ item.continue.step_index|add:1 }}"
+         class="btn-warm sm">{% if item.started %}Продолжить{% else %}Начать курс{% endif %}</a>
+    {% else %}
+      <a href="{{ item.course.get_absolute_url }}" class="btn-warm sm">Открыть курс</a>
+    {% endif %}
+    <a href="{{ item.course.get_absolute_url }}" class="btn-warm ghost sm">Программа</a>
+  </div>
+</article>

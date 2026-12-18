@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Награды — {{ profile.name|default:'' }}{% endblock %}
+
+{% block content %}
+<nav aria-label="Хлебные крошки">
+  <ol class="crumbs">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li><a href="{% url 'courses:course_list' %}">Курсы</a></li>
+    <li aria-current="page">Награды</li>
+  </ol>
+</nav>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="font-display text-3xl font-bold text-white">Награды</h1>
+    <p class="mt-2 text-slate-400">Опыт, находки, серия дней и вылазки.</p>
+  </div>
+  <a href="{% url 'lms_me' %}" class="btn-warm ghost">Моё обучение</a>
+</div>
+
+<section class="mt-8 rounded-xl border p-5" style="border-color: var(--border); background: var(--panel)">
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <div>
+      <div class="plaque text-xs">Уровень</div>
+      <div class="text-2xl">{{ summary.level }} · {{ summary.rank }}</div>
+    </div>
+    <div>
+      <div class="plaque text-xs">Опыт</div>
+      <div class="mono text-xl">{{ summary.xp }} XP</div>
+    </div>
+    <div>
+      <div class="plaque text-xs">Серия дней</div>
+      <div class="text-xl">{{ summary.streak.days }}{% if summary.streak.active_today %} · сегодня{% endif %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="mt-8">
+  <h2 class="text-2xl">Находки</h2>
+  <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+    {% for a in summary.achievements %}
+      <div class="card-warm p-4 text-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-white">{{ a.title }}</span>
+          {% if a.earned %}<span class="chip">получена</span>{% endif %}
+        </div>
+        <p class="mt-1 text-slate-400">{{ a.description }}</p>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="mt-8">
+  <h2 class="text-2xl">Вылазки</h2>
+  <div class="mt-4 grid gap-3 sm:grid-cols-2">
+    {% for q in summary.quests %}
+      <div class="card-warm p-4 text-sm">
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-semibold text-white">{{ q.title }}</span>
+          <span class="mono text-indigo-300">+{{ q.reward_xp }} XP</span>
+        </div>
+        <p class="mt-1 text-slate-400">{{ q.description }}</p>
+        <div class="mt-2 flex items-center justify-between text-xs text-slate-500">
+          <span>Прогресс: {{ q.progress }} из {{ q.target }}{% if q.done %} · выполнено{% endif %}</span>
+          <span>{% if q.period == 'daily' %}за день{% else %}за неделю{% endif %}</span>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="mt-8">
+  <h2 class="text-2xl">Рейтинг недели</h2>
+  {% if rating.items %}
+    <ol class="mt-3 space-y-1 text-sm">
+      {% for row in rating.items %}
+        <li class="flex items-center gap-3">
+          <span class="mono text-slate-500">{{ row.rank }}.</span>
+          <span class="text-white">{{ row.name }}</span>
+          <span class="mono text-indigo-300 ml-auto">{{ row.xp }} XP</span>
+        </li>
+      {% endfor %}
+    </ol>
+  {% else %}
+    <p class="mt-3 text-slate-400">На этой неделе ещё никто не набрал опыт — будьте первым.</p>
+  {% endif %}
+</section>
+
+<a href="{% url 'lms_me' %}" class="mt-8 inline-block text-sm text-indigo-400 hover:text-indigo-300">← Моё обучение</a>
+{% endblock %}

@@ -336,6 +336,15 @@ mark { background: var(--accent-dim); color: var(--title); }
 
 /* длинные тексты статей — комфортная мера строки */
 .prose-warm { max-width: 72ch; line-height: 1.7; }
+.prose-warm > * + * { margin-top: 0.9em; }
+.prose-warm h1, .prose-warm h2, .prose-warm h3 { margin-top: 1.3em; color: var(--title); }
+.prose-warm ul, .prose-warm ol { padding-left: 1.5em; }
+.prose-warm ul { list-style: disc; }
+.prose-warm ol { list-style: decimal; }
+.prose-warm li + li { margin-top: 0.35em; }
+.prose-warm code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.9em; padding: 0.1em 0.35em; border-radius: 4px; background: var(--panel2); border: 1px solid var(--border); }
+.prose-warm pre { overflow-x: auto; padding: 0.8rem 1rem; border-radius: 8px; background: var(--panel2); border: 1px solid var(--border); }
+.prose-warm pre code { padding: 0; border: 0; background: none; }
 
 main:focus { outline: none; }
 

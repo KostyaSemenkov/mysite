@@ -1,0 +1,149 @@
+{% extends 'base.html' %}
+{% load course_extras %}
+{% block title %}{{ lesson.title }} — {{ course.title }}{% endblock %}
+{% block meta_description %}{{ lesson.title }} — урок курса «{{ course.title }}».{% endblock %}
+
+{% block content %}
+<nav aria-label="Хлебные крошки">
+  <ol class="crumbs">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li><a href="{% url 'courses:course_list' %}">Курсы</a></li>
+    <li><a href="{{ course.get_absolute_url }}">{{ course.title }}</a></li>
+    <li aria-current="page">{{ lesson.title }}</li>
+  </ol>
+</nav>
+
+<div class="flex flex-wrap items-end justify-between gap-3">
+  <div>
+    <h1 class="font-display text-3xl font-bold text-white">{{ lesson.title }}</h1>
+    <p class="mt-1 text-sm text-slate-400">{{ course.title }} · шаг {{ step_number }} из {{ steps_total }}
+      · пройдено {{ learned_ids|length }} из {{ steps_total }}</p>
+  </div>
+  <a href="{{ course.get_absolute_url }}" class="text-sm text-indigo-400 hover:text-indigo-300">← К программе курса</a>
+</div>
+
+{% if nav_steps %}
+<nav class="mt-5 flex flex-wrap gap-2" aria-label="Шаги урока">
+  {% for n in nav_steps %}
+    <a href="?step={{ n.index|add:1 }}"
+       class="chip{% if n.current %} active{% endif %}"
+       {% if n.current %}aria-current="step"{% endif %}>
+      {{ n.index|add:1 }}{% if n.learned %} · пройден{% endif %}
+    </a>
+  {% endfor %}
+</nav>
+{% endif %}
+
+{% if step %}
+<article class="mt-6 card-warm p-6" id="step">
+  <h2 class="text-2xl">{{ step.title }}</h2>
+
+  {% if step.kind == 'theory' %}
+    <div class="prose-warm mt-4 text-slate-300 leading-relaxed">{{ step.body|markdown }}</div>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      {% if step.pk in learned_ids %}
+        <span class="text-sm text-indigo-300">Шаг засчитан</span>
+        {% if next_url %}<a href="{{ next_url }}" class="btn-warm">Дальше →</a>{% endif %}
+      {% elif user.is_authenticated %}
+        <form method="post" action="{% url 'courses:learn_step' step.pk %}">
+          {% csrf_token %}
+          <button type="submit" class="btn-warm">Дальше →</button>
+        </form>
+        {% if next_step_url %}<a href="{{ next_step_url }}" class="text-sm text-slate-400 hover:text-white">Перейти без отметки</a>{% endif %}
+      {% else %}
+        <a class="btn-warm" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войти и сохранить прогресс</a>
+        {% if next_step_url %}<a href="{{ next_step_url }}" class="text-sm text-slate-400 hover:text-white">Следующий шаг →</a>{% endif %}
+      {% endif %}
+    </div>
+
+  {% elif step.kind == 'quiz' %}
+    <p class="mt-4 text-slate-300 whitespace-pre-line">{{ question.text }}</p>
+
+    {% if verdict %}
+      {% if verdict.invalid %}
+        <div class="notice error mt-4" role="alert">{{ verdict.message }}</div>
+      {% elif verdict.correct %}
+        <div class="notice ok mt-4" role="status">Верно! Испытание засчитано.</div>
+      {% elif verdict.already_solved %}
+        <div class="notice info mt-4" role="status">Испытание уже пройдено.</div>
+      {% elif verdict.exhausted %}
+        <div class="notice error mt-4" role="status">Попытки закончились.</div>
+      {% else %}
+        <div class="notice error mt-4" role="status">Неверно.{% if quiz_state.attempts_left == 0 %} Попытки закончились.{% else %} Осталось попыток: {{ quiz_state.attempts_left }}.{% endif %}</div>
+      {% endif %}
+    {% endif %}
+
+    {% if quiz_state.solved or quiz_state.attempts_left == 0 %}
+      {% if quiz_state.explanation %}
+        <div class="mt-4 text-sm text-slate-400">{{ quiz_state.explanation|linebreaksbr }}</div>
+      {% endif %}
+      {% if question.kind == 'text' %}
+        {% if quiz_state.answer_text %}
+          <p class="mt-3 text-sm">Эталонный ответ: <span class="font-semibold text-white">{{ quiz_state.answer_text }}</span></p>
+        {% endif %}
+      {% else %}
+        {% if quiz_state.solved or quiz_state.attempts_left == 0 %}
+          <p class="mt-3 text-sm">Правильный ответ:
+            {% for c in question.choices.all %}
+              {% if c.pk in quiz_state.correct_choice_ids %}<span class="font-semibold text-white">{{ c.text }}</span>{% if not forloop.last %}, {% endif %}{% endif %}
+            {% endfor %}
+          </p>
+        {% endif %}
+      {% endif %}
+      {% if quiz_state.solved %}
+        {% if next_url %}<a href="{{ next_url }}" class="btn-warm mt-5">Дальше →</a>{% endif %}
+      {% endif %}
+    {% else %}
+      <p class="mt-2 text-xs text-slate-500">Осталось попыток: {{ quiz_state.attempts_left }} из 3.</p>
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'courses:check_step' step.pk %}" class="mt-4">
+          {% csrf_token %}
+          {% if question.kind == 'text' %}
+            <label for="id_answer_text" class="visually-hidden">Ваш ответ</label>
+            <input type="text" id="id_answer_text" name="answer_text" value="{{ selected_text }}"
+                   class="input" autocomplete="off" required maxlength="200">
+          {% else %}
+            <fieldset class="mt-2 space-y-2">
+              <legend class="visually-hidden">Варианты ответа</legend>
+              {% for c in question.choices.all %}
+                <label class="flex items-start gap-2 text-slate-300 cursor-pointer">
+                  <input type="{{ question.kind|yesno:'radio,checkbox,checkbox' }}" name="choice" value="{{ c.pk }}"
+                         {% if c.pk in selected_ids %}checked{% endif %}
+                         {% if question.kind == 'single' %}required{% endif %}>
+                  <span>{{ c.text }}</span>
+                </label>
+              {% endfor %}
+            </fieldset>
+          {% endif %}
+          <button type="submit" class="btn-warm mt-4">Проверить ответ</button>
+        </form>
+      {% else %}
+        <p class="mt-4 text-sm text-slate-400">
+          <a class="text-indigo-400" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a>,
+          чтобы ответить на испытание.
+        </p>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+</article>
+
+{% if step and step.pk in learned_ids and step.kind == 'theory' %}{% endif %}
+
+<div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+  <div>
+    {% if prev_url %}<a href="{{ prev_url }}" class="text-sm text-indigo-400 hover:text-indigo-300">← Предыдущий шаг</a>{% endif %}
+  </div>
+  <div class="flex flex-wrap gap-3">
+    {% if next_lesson %}
+      <a href="{{ next_lesson.get_absolute_url }}" class="text-sm text-slate-400 hover:text-white">Следующий урок: {{ next_lesson.title }} →</a>
+    {% endif %}
+    <a href="{{ course.get_absolute_url }}" class="text-sm text-slate-400 hover:text-white">К программе</a>
+  </div>
+</div>
+
+{% include 'courses/includes/step_discussion.html' %}
+{% else %}
+  <p class="mt-6 text-slate-400">В этом уроке пока нет шагов.</p>
+{% endif %}
+{% endblock %}

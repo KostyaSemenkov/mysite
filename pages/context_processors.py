@@ -14,6 +14,7 @@ FAVICON_BY_PREFIX = (
     ('/waiting', 'waiting'),
     ('/ai', 'ainews'),
     ('/boardapp', 'boards'),
+    ('/courses', 'courses'),
 )
 
 # пункты меню: (адрес или имя URL, подпись, раздел)
@@ -22,6 +23,7 @@ _NAV = (
     ('blog:post_list', 'Блог', 'blog'),
     ('projects:project_list', 'Проекты', 'projects'),
     ('talks:talk_list', 'Выступления', 'talks'),
+    ('courses:course_list', 'Курсы', 'courses'),
     ('/ai/', 'ИИ-новости', 'ai'),
     ('/boardapp/sso/', 'Доски', 'boards'),
     ('forum:topic_list', 'Форум', 'forum'),
@@ -32,7 +34,7 @@ _NAV = (
 
 # текущий раздел — по пространству имён URL, иначе по имени маршрута
 _SECTION_BY_NS = {'blog': 'blog', 'projects': 'projects', 'talks': 'talks', 'forum': 'forum',
-                  'contacts': 'contacts', 'ai': 'ai', 'ainews': 'ai'}
+                  'contacts': 'contacts', 'ai': 'ai', 'ainews': 'ai', 'courses': 'courses'}
 _SECTION_BY_NAME = {'home': 'home', 'search': 'search', 'useful': 'useful',
                     'quiz': 'quiz', 'path': 'path', 'profile': 'profile', 'boards_sso': 'boards'}
 

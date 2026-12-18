@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}Оплата заказа №{{ order.pk }} — {{ profile.name|default:'' }}{% endblock %}
+
+{% block content %}
+<nav aria-label="Хлебные крошки">
+  <ol class="crumbs">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li><a href="{% url 'billing:pricing' %}">Цены</a></li>
+    <li><a href="{% url 'billing:cart' %}">Корзина</a></li>
+    <li aria-current="page">Оплата</li>
+  </ol>
+</nav>
+
+<h1 class="font-display text-3xl font-bold text-white">Оплата заказа №{{ order.pk }}</h1>
+<p class="mt-2 text-slate-400">Тестовый платёжный режим — реальных списаний нет.</p>
+
+<section class="mt-6 card-warm p-5 max-w-xl">
+  <ul class="space-y-1 text-sm">
+    {% for item in items %}
+      <li class="flex justify-between gap-3"><span>{{ item.title }}</span></li>
+    {% endfor %}
+  </ul>
+  <div class="mt-3 flex justify-between text-sm text-slate-400">
+    <span>Без скидки</span><span class="mono">{{ formatted_subtotal }}</span>
+  </div>
+  {% if order.discount %}
+    <div class="flex justify-between text-sm text-slate-400">
+      <span>Скидка</span><span class="mono">−{{ formatted_discount }}</span>
+    </div>
+  {% endif %}
+  <div class="mt-2 flex justify-between text-lg border-t pt-2" style="border-color: var(--border)">
+    <span>К оплате</span><span class="mono text-white">{{ formatted_total }}</span>
+  </div>
+
+  {% if order.status == 'paid' %}
+    <div class="notice ok mt-4" role="status">Заказ уже оплачен.</div>
+    <a href="{% url 'lms_me' %}" class="btn-warm mt-4">Моё обучение</a>
+  {% else %}
+    <form method="post" class="mt-4">
+      {% csrf_token %}
+      <button type="submit" class="btn-warm">Оплатить (тест)</button>
+    </form>
+  {% endif %}
+</section>
+
+<a href="{% url 'billing:cart' %}" class="mt-8 inline-block text-sm text-indigo-400 hover:text-indigo-300">← В корзину</a>
+{% endblock %}

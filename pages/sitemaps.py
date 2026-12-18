@@ -6,6 +6,7 @@ from forum.models import Topic
 from projects.models import Project
 from talks.models import Talk
 from ainews.models import Course as AICourse, Publication as AIPub
+from courses.models import Course as LmsCourse
 
 
 class StaticViewSitemap(Sitemap):
@@ -13,7 +14,7 @@ class StaticViewSitemap(Sitemap):
     changefreq = 'weekly'
 
     def items(self):
-        return ['home', 'blog:post_list', 'projects:project_list',
+        return ['home', 'courses:course_list', 'blog:post_list', 'projects:project_list',
                 'talks:talk_list', 'forum:topic_list', 'contacts:contact',
                 'waiting_list']
 
@@ -70,6 +71,17 @@ class AICourseSitemap(Sitemap):
         return AICourse.objects.filter(published=True)
 
 
+class LmsCourseSitemap(Sitemap):
+    priority = 0.8
+    changefreq = 'weekly'
+
+    def items(self):
+        return LmsCourse.objects.all()
+
+    def lastmod(self, obj):
+        return obj.updated_at
+
+
 class TopicSitemap(Sitemap):
     priority = 0.4
     changefreq = 'daily'
@@ -89,4 +101,5 @@ sitemaps = {
     'topics': TopicSitemap,
     'ainews': AIPublicationSitemap,
     'aicourses': AICourseSitemap,
+    'courses': LmsCourseSitemap,
 }

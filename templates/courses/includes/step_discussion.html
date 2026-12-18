@@ -1,0 +1,138 @@
+{% if forum %}
+<section class="mt-10" id="discussion">
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <h2 class="text-2xl">Обсуждение шага</h2>
+    <div class="flex flex-wrap gap-2 text-sm">
+      <a href="?step={{ step_number }}&sort=new#discussion" class="chip{% if forum.sort == 'new' %} active{% endif %}">Новые</a>
+      <a href="?step={{ step_number }}&sort=old#discussion" class="chip{% if forum.sort == 'old' %} active{% endif %}">Старые</a>
+      <a href="?step={{ step_number }}&sort=useful#discussion" class="chip{% if forum.sort == 'useful' %} active{% endif %}">Полезные</a>
+    </div>
+  </div>
+
+  {% if user.is_authenticated %}
+    <form method="post" action="{% url 'lms_forum:post_create' step.pk %}" class="mt-4">
+      {% csrf_token %}
+      <label for="id_discussion_text" class="visually-hidden">Ваш комментарий</label>
+      <textarea id="id_discussion_text" name="text" rows="3" maxlength="2000" required
+                placeholder="Вопрос или замечание по шагу…" class="input"></textarea>
+      <button type="submit" class="btn-warm sm mt-3">Отправить</button>
+    </form>
+  {% else %}
+    <p class="mt-4 text-sm text-slate-400">
+      <a class="text-indigo-400" href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}">Войдите</a>,
+      чтобы комментировать.
+    </p>
+  {% endif %}
+
+  {% if forum.items %}
+    <div class="mt-5 space-y-4">
+      {% for post in forum.items %}
+        <article class="card-warm p-4" id="post-{{ post.id }}">
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+            <span class="font-medium text-white">{{ post.author.name }}</span>
+            <span class="mono">{{ post.created_at|date:'d.m.Y H:i' }}</span>
+            {% if post.edited_at %}<span>· изменён</span>{% endif %}
+            {% if post.pinned %}<span class="chip">закреплён</span>{% endif %}
+          </div>
+          <p class="mt-2 text-slate-300 whitespace-pre-line">{{ post.text }}</p>
+
+          <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">
+            {% if user.is_authenticated %}
+              <form method="post" action="{% url 'lms_forum:post_useful' post.id %}">
+                {% csrf_token %}
+                <button type="submit" class="btn-warm ghost sm">{% if post.useful_by_me %}Полезно ✓{% else %}Полезно{% endif %} · {{ post.useful_count }}</button>
+              </form>
+            {% else %}
+              <span class="text-slate-500">Полезно · {{ post.useful_count }}</span>
+            {% endif %}
+            {% if post.can_edit %}
+              <form method="post" action="{% url 'lms_forum:post_delete' post.id %}">
+                {% csrf_token %}<button type="submit" class="btn-warm ghost sm">Удалить</button>
+              </form>
+            {% endif %}
+          </div>
+
+          {% if post.can_edit %}
+            <details class="mt-2 text-xs">
+              <summary class="cursor-pointer text-slate-400">Редактировать</summary>
+              <form method="post" action="{% url 'lms_forum:post_edit' post.id %}" class="mt-2">
+                {% csrf_token %}
+                <label class="visually-hidden" for="id_edit_post_{{ post.id }}">Текст</label>
+                <textarea id="id_edit_post_{{ post.id }}" name="text" rows="2" class="input" required>{{ post.text }}</textarea>
+                <button type="submit" class="btn-warm sm mt-2">Сохранить</button>
+              </form>
+            </details>
+          {% endif %}
+
+          {% if user.is_authenticated and post.author.id != user.id %}
+            <details class="mt-2 text-xs">
+              <summary class="cursor-pointer text-slate-400">Пожаловаться / скрыть автора</summary>
+              <form method="post" action="{% url 'lms_forum:post_report' post.id %}" class="mt-2 flex flex-wrap gap-2">
+                {% csrf_token %}
+                <label class="visually-hidden" for="id_reason_post_{{ post.id }}">Причина жалобы</label>
+                <input id="id_reason_post_{{ post.id }}" name="reason" maxlength="500" placeholder="Причина жалобы" class="input" style="max-width: 260px">
+                <button type="submit" class="btn-warm ghost sm">Пожаловаться</button>
+              </form>
+              <form method="post" action="{% url 'lms_forum:post_hide_author' post.id %}" class="mt-2">
+                {% csrf_token %}
+                <button type="submit" class="btn-warm ghost sm">Скрыть автора</button>
+              </form>
+            </details>
+          {% endif %}
+
+          {% if post.replies %}
+            <div class="mt-4 space-y-3 pl-4" style="border-left: 2px solid var(--border)">
+              {% for reply in post.replies %}
+                <div id="reply-{{ reply.id }}">
+                  <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+                    <span class="font-medium text-white">{{ reply.author.name }}</span>
+                    <span class="mono">{{ reply.created_at|date:'d.m.Y H:i' }}</span>
+                    {% if reply.edited_at %}<span>· изменён</span>{% endif %}
+                  </div>
+                  <p class="mt-1 text-sm text-slate-300 whitespace-pre-line">{{ reply.text }}</p>
+                  <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                    {% if user.is_authenticated %}
+                      <form method="post" action="{% url 'lms_forum:reply_useful' reply.id %}">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-warm ghost sm">{% if reply.useful_by_me %}Полезно ✓{% else %}Полезно{% endif %} · {{ reply.useful_count }}</button>
+                      </form>
+                    {% else %}
+                      <span class="text-slate-500">Полезно · {{ reply.useful_count }}</span>
+                    {% endif %}
+                    {% if reply.can_edit %}
+                      <form method="post" action="{% url 'lms_forum:reply_delete' reply.id %}">
+                        {% csrf_token %}<button type="submit" class="btn-warm ghost sm">Удалить</button>
+                      </form>
+                    {% endif %}
+                  </div>
+                  {% if reply.can_edit %}
+                    <details class="mt-1 text-xs">
+                      <summary class="cursor-pointer text-slate-400">Редактировать</summary>
+                      <form method="post" action="{% url 'lms_forum:reply_edit' reply.id %}" class="mt-1">
+                        {% csrf_token %}
+                        <textarea name="text" rows="2" class="input" required aria-label="Текст ответа">{{ reply.text }}</textarea>
+                        <button type="submit" class="btn-warm sm mt-1">Сохранить</button>
+                      </form>
+                    </details>
+                  {% endif %}
+                </div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'lms_forum:reply_create' post.id %}" class="mt-3 flex flex-wrap gap-2">
+              {% csrf_token %}
+              <label class="visually-hidden" for="id_reply_{{ post.id }}">Ответ</label>
+              <input id="id_reply_{{ post.id }}" name="text" maxlength="2000" required placeholder="Ответить…" class="input" style="max-width: 420px">
+              <button type="submit" class="btn-warm ghost sm">Ответить</button>
+            </form>
+          {% endif %}
+        </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-4 text-sm text-slate-400">Комментариев пока нет — начните обсуждение.</p>
+  {% endif %}
+</section>
+{% endif %}

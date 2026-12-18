@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Уведомления — {{ profile.name|default:'' }}{% endblock %}
+
+{% block content %}
+<nav aria-label="Хлебные крошки">
+  <ol class="crumbs">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li><a href="{% url 'courses:course_list' %}">Курсы</a></li>
+    <li><a href="{% url 'lms_me' %}">Моё обучение</a></li>
+    <li aria-current="page">Уведомления</li>
+  </ol>
+</nav>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="font-display text-3xl font-bold text-white">Уведомления</h1>
+    <p class="mt-2 text-slate-400">Ответы на ваши комментарии в обсуждениях шагов{% if unread_count %} · непрочитанных: {{ unread_count }}{% endif %}</p>
+  </div>
+  {% if unread_count %}
+    <form method="post" action="{% url 'lms_inbox_read' %}">
+      {% csrf_token %}
+      <button type="submit" class="btn-warm ghost">Отметить прочитанными</button>
+    </form>
+  {% endif %}
+</div>
+
+{% if items %}
+  <div class="mt-6 space-y-3">
+    {% for item in items %}
+      <article class="card-warm p-4{% if not item.read %} border-indigo-500{% endif %} text-sm">
+        <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+          <span class="font-medium text-white">{{ item.actor.name }}</span>
+          <span>ответил(а) на ваш комментарий</span>
+          <span class="mono">{{ item.created_at|date:'d.m.Y H:i' }}</span>
+          {% if not item.read %}<span class="chip">новое</span>{% endif %}
+        </div>
+        <p class="mt-2 text-slate-300 whitespace-pre-line">{{ item.reply_text }}</p>
+        <a class="mt-2 inline-block text-xs text-indigo-400 hover:text-indigo-300"
+           href="{% url 'courses:lesson' item.course.slug item.lesson_id %}?step={{ item.step_index|add:1 }}#post-{{ item.post_id }}">
+          Открыть обсуждение →
+        </a>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="mt-6 text-slate-400">Уведомлений пока нет.</p>
+{% endif %}
+
+<a href="{% url 'lms_me' %}" class="mt-8 inline-block text-sm text-indigo-400 hover:text-indigo-300">← Моё обучение</a>
+{% endblock %}

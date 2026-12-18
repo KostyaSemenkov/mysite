@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Моё обучение — {{ profile.name|default:'' }}{% endblock %}
+
+{% block content %}
+<nav aria-label="Хлебные крошки">
+  <ol class="crumbs">
+    <li><a href="{% url 'home' %}">Главная</a></li>
+    <li><a href="{% url 'courses:course_list' %}">Курсы</a></li>
+    <li aria-current="page">Моё обучение</li>
+  </ol>
+</nav>
+
+<div class="flex flex-wrap items-end justify-between gap-4">
+  <div>
+    <h1 class="font-display text-3xl font-bold text-white">Моё обучение</h1>
+    <p class="mt-2 text-slate-400">{{ user.get_full_name|default:user.username }}</p>
+  </div>
+  <div class="flex flex-wrap gap-2">
+    <a href="{% url 'gamification:rewards' %}" class="btn-warm ghost">Награды</a>
+    <a href="{% url 'lms_inbox' %}" class="btn-warm ghost">Уведомления</a>
+    <a href="{% url 'billing:cart' %}" class="btn-warm ghost">Корзина</a>
+    <a href="{% url 'profile' %}" class="btn-warm ghost">Профиль</a>
+  </div>
+</div>
+
+<section class="mt-8 rounded-xl border p-5" style="border-color: var(--border); background: var(--panel)">
+  <div class="flex flex-wrap items-center gap-x-8 gap-y-3">
+    <div>
+      <div class="plaque text-xs">Уровень</div>
+      <div class="text-2xl">{{ gamification.level }} · {{ gamification.rank }}</div>
+    </div>
+    <div>
+      <div class="plaque text-xs">Опыт</div>
+      <div class="mono text-xl">{{ gamification.xp }} XP</div>
+    </div>
+    <div>
+      <div class="plaque text-xs">До следующего уровня</div>
+      <div class="mono text-xl">{{ gamification.next_level_xp }} XP</div>
+    </div>
+    <div>
+      <div class="plaque text-xs">Серия дней</div>
+      <div class="text-xl">{{ gamification.streak.days }}{% if gamification.streak.active_today %} · сегодня{% endif %}</div>
+    </div>
+  </div>
+</section>
+
+<section class="mt-8">
+  <h2 class="text-2xl">Мои курсы</h2>
+  {% if items %}
+    <div class="mt-4 grid gap-5 sm:grid-cols-2">
+      {% for item in items %}
+        {% include 'courses/includes/course_card.html' with item=item %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <p class="mt-3 text-slate-400">Курсов пока нет.</p>
+  {% endif %}
+</section>
+
+{% if subscription %}
+<section class="mt-8 rounded-xl border p-5 text-sm" style="border-color: var(--border); background: var(--panel)">
+  <h2 class="text-xl">Подписка</h2>
+  <p class="mt-2 text-slate-400">Активна до: <span class="mono">{{ subscription.active_until|date:'d.m.Y H:i' }}</span></p>
+  <form method="post" action="{% url 'billing:subscription_cancel' %}" class="mt-3">
+    {% csrf_token %}
+    <button type="submit" class="btn-warm ghost sm">Отменить подписку</button>
+  </form>
+</section>
+{% endif %}
+
+{% if gamification.achievements %}
+<section class="mt-8">
+  <h2 class="text-2xl">Находки</h2>
+  <div class="mt-4 flex flex-wrap gap-2">
+    {% for a in gamification.achievements %}
+      <span class="chip{% if a.earned %} active{% endif %}" title="{{ a.description }}">{{ a.title }}{% if a.earned %} · есть{% endif %}</span>
+    {% endfor %}
+  </div>
+  <a href="{% url 'gamification:rewards' %}" class="mt-4 inline-block text-sm text-indigo-400 hover:text-indigo-300">Все награды и вылазки →</a>
+</section>
+{% endif %}
+
+<a href="{% url 'courses:course_list' %}" class="mt-8 inline-block text-sm text-indigo-400 hover:text-indigo-300">← Все курсы</a>
+{% endblock %}

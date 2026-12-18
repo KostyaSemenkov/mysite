@@ -3,5 +3,10 @@ Allow: /
 Disallow: /admin/
 Disallow: /accounts/
 Disallow: /profile/
+Disallow: /me/
+Disallow: /rewards/
+Disallow: /inbox/
+Disallow: /cart/
+Disallow: /payment/
 
 Sitemap: {{ request.scheme }}://{{ request.get_host }}/sitemap.xml

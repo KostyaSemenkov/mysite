@@ -34,6 +34,10 @@ INSTALLED_APPS = [
     'talks',
     'ainews',
     'forum',
+    'courses',
+    'gamification',
+    'billing',
+    'lms_forum',
 ]
 
 MIDDLEWARE = [
@@ -144,3 +148,9 @@ DEFAULT_FROM_EMAIL = os.environ.get('DEFAULT_FROM_EMAIL', 'webmaster@lemurqa.ru'
 # Аналитика umami (self-host): скрипт подключается, только если заданы обе переменные
 UMAMI_SRC = os.environ.get('UMAMI_SRC', '')
 UMAMI_WEBSITE_ID = os.environ.get('UMAMI_WEBSITE_ID', '')
+
+# Оплата курсов (Lava). По умолчанию — мок: реальных списаний нет.
+LAVA_MOCK = os.environ.get('LAVA_MOCK', '1') == '1'
+LAVA_API_URL = os.environ.get('LAVA_API_URL', '')
+LAVA_SECRET_KEY = os.environ.get('LAVA_SECRET_KEY', '')
+LAVA_WEBHOOK_SECRET = os.environ.get('LAVA_WEBHOOK_SECRET', 'dev-lava-webhook-secret')

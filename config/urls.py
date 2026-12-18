@@ -7,7 +7,9 @@ from django.urls import include, path
 from django.views.generic import RedirectView, TemplateView
 
 from contacts import views as contact_views
+from courses import views as course_views
 from forum import views as forum_views
+from lms_forum import views as lms_forum_views
 from forum.forms import LoginForm
 from pages import views as page_views
 from pages.auth_views import LogoutView as SiteLogoutView
@@ -32,6 +34,13 @@ urlpatterns = [
     path('path/', page_views.path_page, name='path'),
     path('path/<int:item_id>/toggle/', page_views.path_toggle, name='path_toggle'),
     path('cert/<uuid:uid>/', page_views.certificate_page, name='certificate'),
+    path('cert/<str:number>/', course_views.certificate, name='course_certificate'),
+    path('me/', course_views.my_courses, name='lms_me'),
+    path('rewards/', include('gamification.urls')),
+    path('inbox/', lms_forum_views.inbox, name='lms_inbox'),
+    path('inbox/read/', lms_forum_views.inbox_read, name='lms_inbox_read'),
+    path('courses/forum/', include('lms_forum.urls')),
+    path('', include('billing.urls')),
     path('sandbox/', page_views.sandbox, name='sandbox'),
     path('profile/', page_views.profile, name='profile'),
     path('favorites/toggle/', page_views.favorite_toggle, name='favorite_toggle'),
@@ -42,6 +51,7 @@ urlpatterns = [
     path('talks/', include('talks.urls')),
     path('ai/', include('ainews.urls')),
     path('forum/', include('forum.urls')),
+    path('courses/', include('courses.urls')),
     path('boardapp/sso/', boards_sso, name='boards_sso'),
     path('accounts/login/', auth_views.LoginView.as_view(form_class=LoginForm), name='login'),
     path('accounts/logout/', SiteLogoutView.as_view(), name='logout'),
